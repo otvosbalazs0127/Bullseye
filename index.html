@@ -33,6 +33,32 @@
         margin: 0;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
+      /* Home-screen (PWA) mode: black-translucent status bar + viewport-fit=cover
+         put the page under the clock/battery. Menu screens only had 1rem top
+         padding, so the logo slid behind the status bar. Add the top safe-area
+         inset; in a normal browser it is 0, so no empty band appears. The gold
+         band grows by the same amount so it still sits behind the header. */
+      main.pt-4 {
+        padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+      }
+      .app-shell::before {
+        height: calc(186px + env(safe-area-inset-top, 0px));
+        clip-path: polygon(
+          0 0,
+          100% 0,
+          100% calc(122px + env(safe-area-inset-top, 0px)),
+          0 calc(186px + env(safe-area-inset-top, 0px))
+        );
+      }
+      .app-shell::after {
+        height: calc(188px + env(safe-area-inset-top, 0px));
+        clip-path: polygon(
+          0 calc(184px + env(safe-area-inset-top, 0px)),
+          100% calc(120px + env(safe-area-inset-top, 0px)),
+          100% calc(123px + env(safe-area-inset-top, 0px)),
+          0 calc(187px + env(safe-area-inset-top, 0px))
+        );
+      }
     </style>
     <script>
       // Apply the remembered theme/accent before first paint (same keys the
